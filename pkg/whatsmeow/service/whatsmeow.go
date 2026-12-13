@@ -503,8 +503,7 @@ func (w whatsmeowService) StartClient(cd *ClientData) {
 		}
 	}
 
-	client.EnableAutoReconnect = false
-	client.AutoTrustIdentity = true
+	configureClient(client)
 
 	mycli := &MyClient{
 		service:            &w,

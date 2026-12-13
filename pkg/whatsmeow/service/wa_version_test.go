@@ -42,6 +42,12 @@ func TestResolveWAVersionIgnoraConfigIncompleta(t *testing.T) {
 }
 
 func TestResolveWAVersionUsaAReservaQuandoABuscaFalha(t *testing.T) {
+	// A reserva só vale se o whatsmeow for mais velho; a versão real dele mudou com
+	// as atualizações, então o teste fixa uma anterior à reserva.
+	original := libraryWAVersion
+	t.Cleanup(func() { libraryWAVersion = original })
+	libraryWAVersion = store.WAVersionContainer{2, 3000, 1042386815}
+
 	for _, web := range []*clientVersion{nil, {Major: 2, Minor: 3000}} {
 		got, origem := resolveWAVersion(clientVersion{}, web)
 		if got != fallbackWAVersion.container() || origem != "fallback" {
